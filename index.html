@@ -1581,7 +1581,8 @@
     downloadCSV(entries.map(([code, count]) => {
       const product = catalog && catalog.products.get(code);
       const upc = product && product.upc.split(',')[0].trim();
-      return [count.upc || upc || code, count.qty];
+      const barcode = count.upc || upc || code;
+      return [barcode.replace(/^0(?=\d+$)/, ''), count.qty];
     }), 'stock-count-', '\n');
   });
 
